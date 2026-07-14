@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsorship Packages — EducAIDed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <span class="logomark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg></span>
+      EducAIDed <small style="margin-left:2px;">An initiative by World Aid</small>
+    </a>
+    <nav class="navlinks" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="problem.html">The Problem</a>
+      <a href="solution.html">Our Solution</a>
+      <a href="app.html">The App</a>
+      <a href="packages.html" class="active">Packages</a>
+      <a href="trust.html">Trust &amp; Safety</a>
+      <a href="partners.html">Partners</a>
+    </nav>
+    <div class="navcta">
+      <a href="join.html" class="btn btn-primary btn-sm">Start Sponsoring</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&q=80" alt="Coins being saved for a cause" onerror="this.parentElement.classList.add('fallback')"></div>
+  <div class="wrap page-hero-inner">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Sponsorship Packages</span></div>
+    <span class="eyebrow">Sponsorship Packages</span>
+    <h1 class="page-title">Three building blocks, one goal: education that lasts.</h1>
+    <p class="lede">Packages build on one another. The more layers are covered, the more sustainable the impact for the child and their family.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg></div>
+        <span class="tag">Level 1</span>
+        <h4>Basic Support</h4>
+        <div class="pkg-price">€40–80 <span>/ year</span></div>
+        <ul>
+          <li>School materials</li>
+          <li>Books &amp; stationery</li>
+          <li>School uniform (partial)</li>
+          <li>Basic learning supplies</li>
+        </ul>
+      </div>
+      <div class="pkg-card highlight">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <span class="tag">Level 2</span>
+        <h4>Education Support</h4>
+        <div class="pkg-price">€70–300 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Basic Support</li>
+          <li>School fees</li>
+          <li>Learning materials &amp; tutoring</li>
+          <li>Digital learning opportunities</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7"/><path d="M9 22V12h6v10"/></svg></div>
+        <span class="tag">Level 3</span>
+        <h4>Family Support</h4>
+        <div class="pkg-price">€250–600 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Education Support</li>
+          <li>Food support</li>
+          <li>Income support for parents</li>
+          <li>Healthcare &amp; emergency aid</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pkg-note center">Combining all three levels creates the most sustainable model: a child's education is no longer at risk when the family hits a financial emergency.</p>
+
+    <div class="calc">
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px;">Donation Calculator</span>
+        <h3 style="font-size:1.3rem;">How much would you like to contribute monthly?</h3>
+        <input type="range" id="calcSlider" min="3" max="55" step="1" value="10">
+        <div class="calc-amount"><span id="calcMonthly">10</span> €<span style="font-size:1rem;font-weight:500;"> / month</span></div>
+        <div class="calc-badges">
+          <span id="badge1">Basic Support</span>
+          <span id="badge2">Education Support</span>
+          <span id="badge3">Family Support</span>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--ink-soft);font-size:.9rem;">Equivalent to approx. <strong id="calcYearly">120</strong> € per year.</p>
+        <div id="calcResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-page">
+  <div class="wrap">
+    <div>
+      <div class="next-page-label">Next</div>
+      <div class="next-page-title">Trust &amp; Safety</div>
+    </div>
+    <a href="trust.html" class="btn btn-primary">Continue →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="logomark" style="width:28px;height:28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg></span>
+          EducAIDed
+        </div>
+        <p>An education initiative by World Aid — founded in Hamburg, active in Bangladesh.</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>World Aid Foundation<br>Speicherstadt, 20457 Hamburg, Germany<br>hello@world-aid-demo.org</p>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <p>
+          <a href="app.html">The App</a><br>
+          <a href="trust.html">Trust &amp; Safety</a><br>
+          <a href="partners.html">Partners on the Ground</a><br>
+          <a href="join.html">Get Involved</a>
+        </p>
+      </div>
+    </div>
+    <div class="legal">
+      This is a concept mockup created for the Study Project SS2026, Business &amp; Law School Campus Hamburg (Group B). All brand, partner and testimonial references are fictional or illustrative and serve solely to support the pitch presentation.
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

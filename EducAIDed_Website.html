@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EducAIDed — One App. One Child. A Better Future.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#F2A73B;
+    --gold-dark:#D98F1E;
+    --terracotta:#E0572E;
+    --red:#D64545;
+    --green:#2F6B4F;
+    --green-dark:#1F3D2E;
+    --cream:#FBF6EE;
+    --cream-deep:#F3E7D2;
+    --ink:#241F1B;
+    --ink-soft:#6B5F55;
+    --white:#FFFFFF;
+    --border:#EAE0CC;
+    --shadow: 0 14px 34px rgba(36,31,27,0.09);
+    --shadow-lg: 0 24px 60px rgba(36,31,27,0.16);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif; margin:0 0 .5em; line-height:1.18; letter-spacing:-.01em;}
+  p{margin:0 0 1em;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:100px 0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--terracotta);margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--terracotta);display:inline-block;}
+  h2.section-title{font-size:clamp(1.7rem,3vw,2.4rem);max-width:700px;}
+  .lede{color:var(--ink-soft);max-width:620px;font-size:1.06rem;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 28px;border-radius:999px;font-weight:600;font-size:.95rem;
+    cursor:pointer;border:2px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(214,69,69,.32);}
+  .btn-primary:hover{box-shadow:0 14px 30px rgba(214,69,69,.42);}
+  .btn-ghost{background:transparent;border-color:rgba(36,31,27,.18);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-light{background:#fff;color:var(--terracotta);}
+  .btn-outline-light{border-color:rgba(255,255,255,.6);color:#fff;}
+
+  /* image w/ graceful fallback */
+  .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--gold) 0%,var(--terracotta) 100%);}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ph.fallback img{display:none;}
+  .ph-caption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:.74rem;font-weight:600;background:rgba(0,0,0,.28);padding:5px 10px;border-radius:999px;backdrop-filter:blur(3px);}
+
+  /* NAV */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,246,238,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:800;font-size:1.2rem;color:var(--ink);}
+  .brand .logomark{
+    width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--red));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .brand small{display:block;font-family:'Inter';font-weight:600;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .navlinks{display:flex;gap:24px;font-size:.9rem;font-weight:600;}
+  .navlinks a{color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--red);}
+  .navcta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;}
+  @media(max-width:920px){
+    .navlinks{display:none;}
+    .burger{display:block;}
+  }
+
+  /* HERO */
+  .hero{position:relative;background:var(--ink);overflow:hidden;padding:0;}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:640px;}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;min-height:auto;}}
+  .hero-copy{padding:96px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;
+    background:linear-gradient(120deg, rgba(36,31,27,.98) 40%, rgba(36,31,27,.75) 100%);}
+  @media(max-width:920px){.hero-copy{padding:64px 28px;}}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(242,167,59,.16);color:var(--gold);font-weight:700;
+    font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:22px;width:fit-content;
+  }
+  .hero h1{color:#fff;font-size:clamp(2.3rem,4.4vw,3.6rem);}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p.sub{color:rgba(255,255,255,.78);font-size:1.12rem;max-width:480px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+  .hero-stats{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:26px;}
+  .hero-stats div strong{display:block;font-family:'Poppins';font-size:1.55rem;font-weight:800;color:#fff;}
+  .hero-stats div span{font-size:.8rem;color:rgba(255,255,255,.6);}
+  .hero-photo{position:relative;}
+  .hero-photo .ph{position:absolute;inset:0;}
+
+  /* TICKER */
+  .ticker{background:var(--gold-dark);color:#fff;padding:13px 0;}
+  .ticker .wrap{display:flex;gap:44px;justify-content:space-around;flex-wrap:wrap;font-size:.82rem;font-weight:600;}
+  .ticker span.dot{margin-right:8px;opacity:.7;}
+
+  /* PROBLEM STATS */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+  @media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.stat-grid{grid-template-columns:1fr;}}
+  .stat-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px 24px;box-shadow:var(--shadow);
+  }
+  .stat-card .num{font-family:'Poppins';font-weight:800;font-size:2.15rem;color:var(--red);}
+  .stat-card p{margin:8px 0 0;font-size:.92rem;color:var(--ink-soft);}
+  .stat-card .src{display:block;margin-top:10px;font-size:.7rem;color:#b3a795;}
+
+  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:60px;}
+  @media(max-width:900px){.split{grid-template-columns:1fr;}}
+  .split.rev{grid-template-columns:1.1fr .9fr;}
+  @media(max-width:900px){.split.rev{grid-template-columns:1fr;}}
+  .split .ph{border-radius:var(--radius);height:380px;box-shadow:var(--shadow-lg);}
+
+  .context-box{
+    background:var(--cream-deep);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px 34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;
+  }
+  @media(max-width:760px){.context-box{grid-template-columns:1fr;}}
+  .context-box h4{color:var(--green-dark);font-size:1rem;}
+  .context-box ul{margin:0;padding-left:20px;color:var(--ink-soft);font-size:.94rem;}
+  .context-box li{margin-bottom:8px;}
+
+  /* INSIGHT QUOTE */
+  .insight{position:relative;color:#fff;text-align:center;padding:110px 24px;overflow:hidden;}
+  .insight .ph{position:absolute;inset:0;z-index:0;}
+  .insight .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(31,61,46,.88), rgba(31,61,46,.93));}
+  .insight-inner{position:relative;z-index:1;}
+  .insight blockquote{
+    font-family:'Poppins';font-weight:700;font-size:clamp(1.7rem,3.6vw,2.7rem);
+    max-width:840px;margin:0 auto 20px;line-height:1.32;
+  }
+  .insight p{color:rgba(255,255,255,.82);max-width:640px;margin:0 auto;font-size:1.02rem;}
+
+  /* WHY NOT ENOUGH */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+  @media(max-width:860px){.why-grid{grid-template-columns:1fr;}}
+  .card-soft{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);
+  }
+  .tag{display:inline-block;background:var(--cream-deep);color:var(--terracotta);font-size:.7rem;font-weight:700;
+       padding:4px 10px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;}
+
+  /* JOURNEY */
+  .journey{
+    margin-top:60px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px;position:relative;
+  }
+  .journey::before{
+    content:"";position:absolute;top:34px;left:5%;right:5%;height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+    z-index:0;
+  }
+  @media(max-width:800px){.journey::before{display:none;}}
+  .jstep{position:relative;z-index:1;flex:1;min-width:130px;text-align:center;}
+  .jstep .icon{
+    width:68px;height:68px;border-radius:50%;background:var(--cream-deep);border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--terracotta);
+  }
+  .jstep strong{display:block;font-family:'Poppins';font-size:.94rem;}
+  .jstep span{font-size:.78rem;color:var(--ink-soft);}
+  .journey-caption{text-align:center;margin-top:36px;color:var(--ink-soft);font-family:'Lora';font-style:italic;font-size:1.02rem;}
+
+  /* APP FLOW SHOWCASE */
+  .app-section{background:var(--ink);color:#fff;}
+  .app-section .eyebrow{color:var(--gold);}
+  .app-section .eyebrow::before{background:var(--gold);}
+  .app-section h2.section-title{color:#fff;}
+  .app-section .lede{color:rgba(255,255,255,.65);}
+  .flow-scroll{
+    display:flex;gap:22px;overflow-x:auto;padding:48px 4px 20px;scroll-snap-type:x proximity;
+  }
+  .flow-scroll::-webkit-scrollbar{height:6px;}
+  .flow-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px;}
+  .flow-step{flex:none;width:230px;scroll-snap-align:start;}
+  .flow-num{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:var(--red);color:#fff;font-size:.76rem;font-weight:800;margin-right:8px;
+  }
+  .flow-title{font-family:'Poppins';font-weight:700;font-size:.86rem;color:#fff;margin-bottom:14px;display:flex;align-items:center;}
+  .mini-phone{
+    background:#111;border-radius:26px;padding:8px;box-shadow:0 20px 44px rgba(0,0,0,.5);
+  }
+  .mini-screen{background:#fff;border-radius:19px;overflow:hidden;min-height:400px;color:var(--ink);font-size:.72rem;}
+  .mini-status{display:flex;justify-content:space-between;padding:8px 12px;font-size:.6rem;color:var(--ink-soft);}
+  .mini-topbar{padding:2px 14px 14px;}
+  .mini-topbar .logorow{display:flex;align-items:center;gap:6px;font-family:'Poppins';font-weight:800;color:var(--red);font-size:.85rem;margin-bottom:8px;}
+  .mini-hero-img{height:100px;border-radius:10px;overflow:hidden;margin-bottom:10px;}
+  .mini-h{font-family:'Poppins';font-weight:700;font-size:.86rem;margin:0 0 6px;}
+  .mini-p{font-size:.66rem;color:var(--ink-soft);margin-bottom:10px;}
+  .mini-btn{background:var(--red);color:#fff;text-align:center;border-radius:8px;padding:8px;font-weight:700;font-size:.68rem;margin-bottom:6px;}
+  .mini-btn.ghost{background:#fff;border:1px solid var(--border);color:var(--ink);}
+  .mini-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:.66rem;}
+  .mini-row:last-child{border-bottom:none;}
+  .mini-body{padding:0 14px 14px;}
+  .mini-chip{background:var(--cream-deep);color:var(--green-dark);border-radius:999px;padding:2px 7px;font-size:.58rem;font-weight:700;}
+  .mini-avatar{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800;font-size:.7rem;flex:none;}
+  .mini-card{background:var(--cream);border-radius:10px;padding:9px;display:flex;gap:8px;align-items:center;margin-bottom:7px;}
+  .mini-note{font-size:.58rem;color:var(--ink-soft);background:var(--cream-deep);padding:8px;border-radius:8px;margin-top:6px;}
+  .mini-stat-big{font-family:'Poppins';font-weight:800;font-size:1.3rem;color:var(--red);}
+  .mini-progress{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:3px;}
+  .mini-progress i{display:block;height:100%;background:var(--green);}
+
+  .feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;padding-top:44px;border-top:1px solid rgba(255,255,255,.12);}
+  @media(max-width:800px){.feature-strip{grid-template-columns:repeat(2,1fr);}}
+  .feature-strip div{display:flex;gap:12px;}
+  .feature-strip .ic{flex:none;width:38px;height:38px;border-radius:10px;background:rgba(242,167,59,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;}
+  .feature-strip h5{margin:0 0 3px;font-family:'Poppins';font-size:.88rem;color:#fff;}
+  .feature-strip p{margin:0;font-size:.78rem;color:rgba(255,255,255,.58);}
+
+  /* CALCULATOR */
+  .calc{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:38px;margin-top:56px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
+  }
+  @media(max-width:800px){.calc{grid-template-columns:1fr;}}
+  .calc input[type=range]{width:100%;accent-color:var(--red);margin:18px 0;}
+  .calc-amount{font-family:'Poppins';font-weight:800;font-size:2.5rem;color:var(--red);}
+  #calcResult{font-size:.95rem;color:var(--ink-soft);min-height:60px;}
+  .calc-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .calc-badges span{
+    background:var(--cream-deep);color:var(--green-dark);font-weight:700;font-size:.74rem;
+    padding:5px 10px;border-radius:999px;opacity:.35;transition:opacity .2s ease;
+  }
+  .calc-badges span.active{opacity:1;}
+
+  /* PACKAGES */
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+  @media(max-width:900px){.pkg-grid{grid-template-columns:1fr;}}
+  .pkg-card{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:32px 28px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .pkg-icon{width:46px;height:46px;border-radius:12px;background:var(--cream-deep);color:var(--terracotta);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .pkg-card.highlight{border:2px solid var(--red);position:relative;transform:translateY(-8px);}
+  .pkg-card.highlight::before{
+    content:"Most Chosen";position:absolute;top:-14px;left:28px;background:var(--red);color:#fff;
+    font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  }
+  .pkg-price{font-family:'Poppins';font-weight:800;font-size:1.7rem;color:var(--terracotta);margin:6px 0 16px;}
+  .pkg-price span{font-size:.85rem;font-weight:600;color:var(--ink-soft);}
+  .pkg-card ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.9rem;flex:1;}
+  .pkg-card li{margin-bottom:7px;}
+  .pkg-note{text-align:center;margin-top:30px;color:var(--ink-soft);font-size:.92rem;max-width:640px;}
+
+  /* USP */
+  .usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px;}
+  @media(max-width:900px){.usp-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.usp-grid{grid-template-columns:1fr;}}
+  .usp-card{background:var(--cream-deep);border-radius:var(--radius);padding:28px;height:100%;}
+  .usp-card .ic{
+    width:44px;height:44px;border-radius:12px;background:var(--terracotta);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .usp-card h5{font-family:'Poppins';font-size:1rem;}
+  .usp-card p{font-size:.86rem;color:var(--ink-soft);margin:0;}
+
+  /* TRUST */
+  .trust{background:var(--green);color:#fff;}
+  .trust h2{color:#fff;}
+  .trust .lede{color:rgba(255,255,255,.85);}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;}
+  @media(max-width:900px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.trust-grid{grid-template-columns:1fr;}}
+  .trust-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:24px;}
+  .trust-card .ic{color:var(--gold);margin-bottom:12px;}
+  .trust-card h5{font-family:'Poppins';font-size:.95rem;margin:0 0 6px;}
+  .trust-card p{font-size:.82rem;color:rgba(255,255,255,.8);margin:0;}
+
+  /* PARTNERS ON GROUND */
+  .partner-list{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:800px){.partner-list{grid-template-columns:1fr;}}
+  .partner-item{
+    background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;gap:16px;box-shadow:var(--shadow);
+  }
+  .partner-item .badge{
+    flex:none;width:42px;height:42px;border-radius:10px;background:var(--gold);color:#fff;font-family:'Poppins';font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  }
+  .partner-item h5{margin:0 0 4px;font-family:'Poppins';font-size:.95rem;}
+  .partner-item p{margin:0;font-size:.84rem;color:var(--ink-soft);}
+
+  /* NETWORK + SPONSORS */
+  .network-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+  @media(max-width:900px){.network-grid{grid-template-columns:repeat(2,1fr);}}
+  .network-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;box-shadow:var(--shadow);}
+  .network-card strong{display:block;font-family:'Poppins';color:var(--green-dark);margin-bottom:6px;}
+  .network-card span{font-size:.8rem;color:var(--ink-soft);}
+
+  .sponsor-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;}
+  @media(max-width:860px){.sponsor-cols{grid-template-columns:1fr;}}
+  .sponsor-cols h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--terracotta);margin-bottom:16px;}
+  .logo-pills{display:flex;flex-wrap:wrap;gap:10px;}
+  .logo-pills span{
+    background:#fff;border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--ink-soft);
+  }
+
+  .campaign-mock{
+    margin-top:60px;background:var(--ink);border-radius:var(--radius);padding:0;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;color:#fff;box-shadow:var(--shadow-lg);
+  }
+  @media(max-width:800px){.campaign-mock{grid-template-columns:1fr;}}
+  .campaign-copy{padding:40px;}
+  .campaign-mock .h-m{
+    display:inline-block;background:#E30613;color:#fff;font-family:'Poppins';font-weight:800;font-size:1.3rem;padding:6px 14px;border-radius:6px;
+  }
+  .campaign-mock small{color:rgba(255,255,255,.55);display:block;margin-top:16px;font-size:.74rem;}
+  .campaign-visual{position:relative;min-height:280px;}
+  .campaign-visual .ph{position:absolute;inset:0;}
+  .campaign-badge{position:absolute;right:20px;bottom:20px;background:var(--green);color:#fff;border-radius:12px;padding:14px 16px;font-size:.78rem;max-width:200px;font-weight:600;box-shadow:var(--shadow-lg);}
+
+  /* STORY */
+  .story{background:#fff;}
+  .story-card{
+    margin-top:44px;background:var(--cream-deep);border-radius:var(--radius);padding:44px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:flex-start;
+  }
+  @media(max-width:700px){.story-card{grid-template-columns:1fr;}}
+  .story-avatar{width:64px;height:64px;border-radius:50%;background:var(--terracotta);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800;font-size:1.4rem;}
+  .story blockquote{font-family:'Lora';font-style:italic;font-weight:500;font-size:1.28rem;margin:0 0 12px;}
+  .story cite{font-style:normal;font-size:.85rem;color:var(--ink-soft);display:block;}
+  .story .disclaimer{font-size:.72rem;color:#a89a89;margin-top:12px;}
+
+  /* FINAL CTA */
+  .final-cta{position:relative;text-align:center;padding:110px 24px;color:#fff;overflow:hidden;}
+  .final-cta .ph{position:absolute;inset:0;z-index:0;}
+  .final-cta .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(224,87,46,.88), rgba(217,143,30,.88));}
+  .final-cta-inner{position:relative;z-index:1;}
+  .final-cta h2{color:#fff;font-size:clamp(1.9rem,4vw,2.7rem);max-width:720px;margin:0 auto 16px;}
+  .final-cta p{color:rgba(255,255,255,.92);max-width:560px;margin:0 auto 32px;}
+
+  footer{background:#171310;color:rgba(255,255,255,.72);padding:60px 0 30px;font-size:.88rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+  footer h5{color:#fff;font-family:'Poppins';font-size:.9rem;margin-bottom:12px;}
+  footer a{color:rgba(255,255,255,.72);}
+  footer .foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Poppins';font-weight:800;font-size:1.15rem;margin-bottom:12px;}
+  footer .legal{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:.76rem;color:rgba(255,255,255,.42);}
+
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <span class="logomark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg>
+      </span>
+      EducAIDed
+      <small style="margin-left:2px;">An initiative by World Aid</small>
+    </div>
+    <nav class="navlinks">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Our Solution</a>
+      <a href="#app">The App</a>
+      <a href="#packages">Packages</a>
+      <a href="#trust">Trust &amp; Safety</a>
+      <a href="#partners">Partners</a>
+    </nav>
+    <div class="navcta">
+      <a href="#join" class="btn btn-primary" style="padding:11px 22px;">Start Sponsoring</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">World Aid Education Initiative · Piloting in Bangladesh</span>
+      <h1>One App. <em>One Child.</em><br>A Better Future.</h1>
+      <p class="sub">EducAIDed connects sponsors directly with one specific child in Bangladesh and funds their education — not just another line in an annual impact report.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary">Start Sponsoring</a>
+        <a href="#solution" class="btn btn-outline-light" style="border:2px solid rgba(255,255,255,.5);">Learn How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1.78M</strong><span>children in child labor in Bangladesh</span></div>
+        <div><strong>60%</strong><span>work under hazardous conditions</span></div>
+        <div><strong>1 : 1</strong><span>direct sponsorship, not a shared fund</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="ph" id="heroImg">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Students in a classroom raising their hands" onerror="this.parentElement.classList.add('fallback')">
+        <span class="ph-caption">Partner classroom, Jessore District, Bangladesh</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="wrap">
+    <div><span class="dot">●</span>Founded in Hamburg, 2026</div>
+    <div><span class="dot">●</span>Pilot region: Jessore District, Bangladesh</div>
+    <div><span class="dot">●</span>Delivered on the ground with BRAC &amp; Grameen Bank</div>
+    <div><span class="dot">●</span>Part of the World Aid family</div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow">The Problem</span>
+    <h2 class="section-title">The problem doesn't start in the factory — it starts in the classroom.</h2>
+    <p class="lede">Child labor in Bangladesh is rarely the root cause. It's the consequence of a poverty cycle passed down through generations.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">1.78M</div>
+        <p>children in Bangladesh work instead of attending school.</p>
+        <span class="src">Source: National Child Labour Survey, 2022</span>
+      </div>
+      <div class="stat-card">
+        <div class="num">60%</div>
+        <p>of working children (~1.01M) are employed under hazardous conditions.</p>
+        <span class="src">Source: NCLS, 2022</span>
+      </div>
+      <div class="stat-card">
+        <div class="num">35,000</div>
+        <p>children were working in Jessore District alone in 2018 — our pilot region.</p>
+        <span class="src">Source: district-level data, 2018</span>
+      </div>
+      <div class="stat-card">
+        <div class="num">~30M</div>
+        <p>children — half of all children in Bangladesh — live in poverty without reliable nutrition or access to education.</p>
+        <span class="src">Source: national surveys</span>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:64px;">
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80" alt="Rows of classroom desks" onerror="this.parentElement.classList.add('fallback')">
+      </div>
+      <div class="context-box" style="margin-top:0;">
+        <div>
+          <h4>What the law provides</h4>
+          <ul>
+            <li>Five years of free, compulsory primary education are guaranteed by law.</li>
+            <li>School fees are waived — but materials, qualified teachers and schools are scarce, especially in rural areas.</li>
+            <li>From grade 6, the state partially covers girls' education costs — yet many girls still stay home.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What actually happens</h4>
+          <ul>
+            <li>When families can't feed their children, the oldest children are usually the first to leave school.</li>
+            <li>Missing materials, exam fees and transport costs act as a hidden barrier to access.</li>
+            <li>The result: higher illiteracy rates among women, because girls are more often kept at home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="insight">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80" alt="Children walking together" onerror="this.parentElement.classList.add('fallback')"></div>
+  <div class="wrap insight-inner" style="padding:0;">
+    <blockquote>"Child labor is not an education problem. It's a poverty cycle."</blockquote>
+    <p>Even where school is free, poverty forces families to choose between food and education. Breaking that cycle means removing the financial barrier at its root — not just creating access.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Why That Alone Isn't Enough</span>
+    <h2 class="section-title">Supply-chain audits help — but they don't solve the poverty behind them.</h2>
+    <div class="why-grid">
+      <div class="card-soft">
+        <span class="tag">Status quo</span>
+        <h4>Companies are increasingly auditing their supply chains</h4>
+        <p style="color:var(--ink-soft);">Large retailers such as H&amp;M now check their manufacturing sites more rigorously to rule out child labor. An important step — but not a solution to the poverty behind it.</p>
+      </div>
+      <div class="card-soft">
+        <span class="tag">The gap</span>
+        <h4>Less child labor doesn't automatically mean more education</h4>
+        <p style="color:var(--ink-soft);">Families are often left with even less income — and children may end up in even more hazardous, informal work instead. A child who stops working doesn't automatically go back to school. That's exactly where EducAIDed steps in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution" style="background:var(--white);">
+  <div class="wrap">
+    <span class="eyebrow">Our Solution</span>
+    <h2 class="section-title">EducAIDed makes education personally fundable — for one specific child.</h2>
+    <p class="lede">Instead of paying into an anonymous fund, sponsors use the app and website to fund one child's education directly — modeled on privately arranged scholarships.</p>
+
+    <div class="journey">
+      <div class="jstep">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C1 7.5 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 7.5 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+        <strong>Sponsor</strong><span>chooses region &amp; amount</span>
+      </div>
+      <div class="jstep">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="19" x2="14" y2="19"/></svg></div>
+        <strong>App</strong><span>suggests a matching child</span>
+      </div>
+      <div class="jstep">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <strong>Child</strong><span>receives sponsorship</span>
+      </div>
+      <div class="jstep">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6-9 6-9-6z"/><path d="M7 12v5c0 1.5 3 3 5 3s5-1.5 5-3v-5"/></svg></div>
+        <strong>School</strong><span>materials &amp; support</span>
+      </div>
+      <div class="jstep">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M6 21V9l6-5 6 5v12"/></svg></div>
+        <strong>Vocational Training</strong><span>career perspective</span>
+      </div>
+      <div class="jstep">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <strong>Independent Income</strong><span>poverty cycle broken</span>
+      </div>
+    </div>
+    <p class="journey-caption">"Every sponsor finances the education of one specific child" — trackable from the first day of school to independent income.</p>
+  </div>
+</section>
+
+<section id="app" class="app-section">
+  <div class="wrap">
+    <span class="eyebrow">The App</span>
+    <h2 class="section-title">From landing page to lasting impact — six screens, one journey.</h2>
+    <p class="lede">A closer look at how a sponsor moves through the EducAIDed app, from choosing a cause to watching a child's real progress.</p>
+
+    <div class="flow-scroll">
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">1</span>Landing Page</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-topbar">
+            <div class="logorow">📖 EducAIDed</div>
+            <div class="mini-hero-img ph"><img src="https://images.unsplash.com/photo-1524729429516-481ef7ee0ea8?auto=format&fit=crop&w=500&q=80" alt="Smiling student" onerror="this.parentElement.classList.add('fallback')"></div>
+            <div class="mini-h">One App. One Child.<br>A Better Future.</div>
+            <div class="mini-p">Help children escape child labor through education.</div>
+            <div class="mini-btn">Start Sponsoring</div>
+            <div class="mini-btn ghost">Learn More</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">2</span>Choose Your Cause</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-body" style="padding-top:14px;">
+            <div class="mini-h">Where would you like to make an impact?</div>
+            <div class="mini-row"><span>Rangpur Division</span><span class="mini-chip">32</span></div>
+            <div class="mini-row"><span>Rajshahi Division</span><span class="mini-chip">28</span></div>
+            <div class="mini-row"><span>Dhaka Division</span><span class="mini-chip">106</span></div>
+            <div class="mini-row"><span>Sylhet Division</span><span class="mini-chip">24</span></div>
+            <div class="mini-row"><span>Chattogram Division</span><span class="mini-chip">67</span></div>
+            <div class="mini-row"><span>Khulna Division</span><span class="mini-chip">41</span></div>
+            <div class="mini-note">Numbers show children currently waiting for support.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">3</span>Choose Package</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-body" style="padding-top:14px;">
+            <div class="mini-h">Choose your sponsorship package</div>
+            <div class="mini-card"><div class="mini-avatar">🎒</div><div><b style="font-size:.68rem;">Basic Support</b><br><span style="font-size:.6rem;color:var(--ink-soft);">€40–80 / year</span></div></div>
+            <div class="mini-card"><div class="mini-avatar">📘</div><div><b style="font-size:.68rem;">Education Support</b><br><span style="font-size:.6rem;color:var(--ink-soft);">€70–300 / year</span></div></div>
+            <div class="mini-card"><div class="mini-avatar">🏠</div><div><b style="font-size:.68rem;">Family Support</b><br><span style="font-size:.6rem;color:var(--ink-soft);">€250–600 / year</span></div></div>
+            <div class="mini-btn">Continue</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">4</span>Children Waiting</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-body" style="padding-top:14px;">
+            <div class="mini-h">Children waiting for support</div>
+            <div class="mini-card"><div class="mini-avatar">A.</div><div><b style="font-size:.68rem;">Amina, 9</b><br><span style="font-size:.6rem;color:var(--ink-soft);">Dhaka Division · Grade 3</span></div></div>
+            <div class="mini-card"><div class="mini-avatar">R.</div><div><b style="font-size:.68rem;">Rafi, 10</b><br><span style="font-size:.6rem;color:var(--ink-soft);">Chattogram Division · Grade 4</span></div></div>
+            <div class="mini-card"><div class="mini-avatar">M.</div><div><b style="font-size:.68rem;">Mitu, 8</b><br><span style="font-size:.6rem;color:var(--ink-soft);">Khulna Division · Grade 2</span></div></div>
+            <div class="mini-note">We protect every child's privacy — no last names, exact locations or photos.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">5</span>My Sponsored Child</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-body" style="padding-top:14px;">
+            <div class="mini-card"><div class="mini-avatar">A.</div><div><b style="font-size:.68rem;">Amina · Grade 3</b><br><span style="font-size:.6rem;color:var(--ink-soft);">Sponsored since Jan 2026</span></div></div>
+            <div class="mini-row"><span>Attendance</span><span><b>96%</b></span></div>
+            <div class="mini-progress"><i style="width:96%;"></i></div>
+            <div class="mini-row" style="margin-top:6px;"><span>Overall Progress</span><span><b>90%</b></span></div>
+            <div class="mini-progress"><i style="width:90%;"></i></div>
+            <div class="mini-note">"Amina has shown great improvement — attentive and participates actively in class."</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-title"><span class="flow-num">6</span>My Donations</div>
+        <div class="mini-phone"><div class="mini-screen">
+          <div class="mini-status"><span>9:41</span><span>●●●</span></div>
+          <div class="mini-body" style="padding-top:14px;">
+            <div class="mini-h">Total donated</div>
+            <div class="mini-stat-big">€375</div>
+            <div class="mini-row"><span>Children supported</span><span><b>1</b></span></div>
+            <div class="mini-row"><span>Years supporting</span><span><b>2</b></span></div>
+            <div class="mini-row"><span>Months of education funded</span><span><b>14</b></span></div>
+            <div class="mini-row"><span>School days attended</span><span><b>120</b></span></div>
+            <div class="mini-note">Thank you for making a difference.</div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+
+    <div class="feature-strip">
+      <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><rect x="4" y="10" width="4" height="4"/></svg></div><div><h5>Secure &amp; Safe</h5><p>Your data and payments are always protected.</p></div></div>
+      <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h5>Transparent</h5><p>See how your support creates real change.</p></div></div>
+      <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><h5>Local Partnerships</h5><p>We work with trusted local organizations in Bangladesh.</p></div></div>
+      <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h5>Sustainable Impact</h5><p>Education today for a better tomorrow.</p></div></div>
+    </div>
+
+    <div class="calc" style="background:#fff;">
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px;">Donation Calculator</span>
+        <h3 style="font-size:1.3rem;">How much would you like to contribute monthly?</h3>
+        <input type="range" id="calcSlider" min="3" max="55" step="1" value="10">
+        <div class="calc-amount"><span id="calcMonthly">10</span> €<span style="font-size:1rem;font-weight:500;"> / month</span></div>
+        <div class="calc-badges">
+          <span id="badge1">Basic Support</span>
+          <span id="badge2">Education Support</span>
+          <span id="badge3">Family Support</span>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--ink-soft);font-size:.9rem;">Equivalent to approx. <strong id="calcYearly">120</strong> € per year.</p>
+        <div id="calcResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <span class="eyebrow">Sponsorship Packages</span>
+    <h2 class="section-title">Three building blocks, one goal: education that lasts.</h2>
+    <p class="lede">Packages build on one another. The more layers are covered, the more sustainable the impact for the child and their family.</p>
+
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg></div>
+        <span class="tag">Level 1</span>
+        <h4>Basic Support</h4>
+        <div class="pkg-price">€40–80 <span>/ year</span></div>
+        <ul>
+          <li>School materials</li>
+          <li>Books &amp; stationery</li>
+          <li>School uniform (partial)</li>
+          <li>Basic learning supplies</li>
+        </ul>
+      </div>
+      <div class="pkg-card highlight">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <span class="tag">Level 2</span>
+        <h4>Education Support</h4>
+        <div class="pkg-price">€70–300 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Basic Support</li>
+          <li>School fees</li>
+          <li>Learning materials &amp; tutoring</li>
+          <li>Digital learning opportunities</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7"/><path d="M9 22V12h6v10"/></svg></div>
+        <span class="tag">Level 3</span>
+        <h4>Family Support</h4>
+        <div class="pkg-price">€250–600 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Education Support</li>
+          <li>Food support</li>
+          <li>Income support for parents</li>
+          <li>Healthcare &amp; emergency aid</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pkg-note center">Combining all three levels creates the most sustainable model: a child's education is no longer at risk when the family hits a financial emergency.</p>
+  </div>
+</section>
+
+<section style="background:var(--white);">
+  <div class="wrap">
+    <span class="eyebrow">USP</span>
+    <h2 class="section-title">What sets EducAIDed apart from other education charities.</h2>
+    <div class="usp-grid">
+      <div class="usp-card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h5>1:1, not a shared fund</h5>
+        <p>A real sponsorship for one specific child, modeled on privately arranged scholarships.</p>
+      </div>
+      <div class="usp-card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h5>Real transparency</h5>
+        <p>Grades and school performance are visible to sponsors — not an anonymous year-end impact report.</p>
+      </div>
+      <div class="usp-card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C1 7.5 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 7.5 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+        <h5>Rooted on the ground</h5>
+        <p>Local partners such as BRAC know the families and needs precisely — from family support to school-building projects.</p>
+      </div>
+      <div class="usp-card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h5>More than materials</h5>
+        <p>On-the-ground education work with families about why schooling breaks the poverty cycle long-term.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="trust">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold);">Trust &amp; Safety</span>
+    <h2 class="section-title">A child's wellbeing comes before anything else.</h2>
+    <p class="lede">Personal closeness must never come at the cost of child protection. That's why fixed rules apply across EducAIDed.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><rect x="4" y="10" width="4" height="4"/></svg></div>
+        <h5>No photos of children</h5>
+        <p>Profiles use illustrations instead of real photos to protect every child's privacy.</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h5>Anonymized data</h5>
+        <p>No last names, only approximate locations — real closeness without identifiability.</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h5>Supervised communication</h5>
+        <p>Chats between sponsors and children only happen under the supervision of local teachers.</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h5>Traceable funds</h5>
+        <p>Every donation is assigned a purpose and administered locally through Grameen Bank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <span class="eyebrow">On the Ground</span>
+    <h2 class="section-title">EducAIDed doesn't operate alone in Bangladesh.</h2>
+    <p class="lede">Legal compliance and local delivery sit with experienced partners on the ground — EducAIDed coordinates and funds.</p>
+    <div class="partner-list">
+      <div class="partner-item">
+        <div class="badge">NGO</div>
+        <div><h5>NGO Affairs Bureau</h5><p>Approves our project and oversees funding within Bangladesh.</p></div>
+      </div>
+      <div class="partner-item">
+        <div class="badge">DSS</div>
+        <div><h5>Department of Social Services</h5><p>Carries out EducAIDed's official local registration.</p></div>
+      </div>
+      <div class="partner-item">
+        <div class="badge">MoE</div>
+        <div><h5>Ministry of Primary and Mass Education</h5><p>Connects us with schools, maintains student rosters, and confirms how many children we can additionally support.</p></div>
+      </div>
+      <div class="partner-item">
+        <div class="badge">BRAC</div>
+        <div><h5>BRAC</h5><p>A pioneer of development work in Bangladesh — needs assessment and local point of contact.</p></div>
+      </div>
+      <div class="partner-item">
+        <div class="badge">GB</div>
+        <div><h5>Grameen Bank</h5><p>Administers transferred donation funds. Founded by Nobel Peace Prize laureate Muhammad Yunus (2006).</p></div>
+      </div>
+      <div class="partner-item">
+        <div class="badge">HH</div>
+        <div><h5>Local families</h5><p>Actively involved in the program — including education on why schooling breaks the poverty cycle.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--cream-deep);">
+  <div class="wrap">
+    <span class="eyebrow">Network</span>
+    <h2 class="section-title">We build on existing education expertise.</h2>
+    <div class="network-grid">
+      <div class="network-card"><strong>UNICEF – Let Us Learn</strong><span>Education for disadvantaged children, including in Bangladesh, Afghanistan &amp; Nepal.</span></div>
+      <div class="network-card"><strong>SOS Children's Villages</strong><span>Expertise in personal, family-centered support for children.</span></div>
+      <div class="network-card"><strong>Stiftung Bildung</strong><span>Experience running funding pools and peer-to-peer partnerships.</span></div>
+      <div class="network-card"><strong>Bread for the World</strong><span>A long-standing network in international poverty reduction.</span></div>
+    </div>
+
+    <div class="sponsor-cols">
+      <div>
+        <h4>Financial Partners</h4>
+        <div class="logo-pills">
+          <span>UniCredit</span><span>JPMorgan Chase</span><span>Deutsche Bank Foundation</span><span>World Bank</span><span>Asian Development Bank</span>
+        </div>
+      </div>
+      <div>
+        <h4>Digital &amp; Education Partners</h4>
+        <div class="logo-pills">
+          <span>Google.org</span><span>Salesforce</span><span>Meta</span><span>Intel</span><span>The Asia Foundation</span><span>Mastercard Foundation</span><span>Open Society Foundation</span>
+        </div>
+      </div>
+      <div>
+        <h4>Retail Partners</h4>
+        <div class="logo-pills">
+          <span>H&amp;M</span><span>PVH</span><span>Inditex</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="campaign-mock">
+      <div class="campaign-copy">
+        <span class="h-m">H&amp;M</span>
+        <h3 style="color:#fff;margin-top:18px;">In-store checkout-screen campaign</h3>
+        <p style="color:rgba(255,255,255,.72);">"Together for a better future. Sponsor a child in Bangladesh and follow their journey in the EducAIDed app." Placed exactly where our target audience is already primed to think about doing good.</p>
+        <small>Concept visualization for the pitch presentation — not a real advertisement.</small>
+      </div>
+      <div class="campaign-visual">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Retail store interior" onerror="this.parentElement.classList.add('fallback')"></div>
+        <div class="campaign-badge">"Every donation. Every chance. Every future. #EducAIDed"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <span class="eyebrow">Storytelling</span>
+    <h2 class="section-title">Education changes how we think about the world.</h2>
+    <div class="split rev">
+      <div class="story-card" style="margin-top:0;">
+        <div class="story-avatar">S.</div>
+        <div>
+          <blockquote>"Education showed me I could be more than what my family could afford. Today, I want to make that same path possible for other children."</blockquote>
+          <cite>A voice from the program region, Jessore District, Bangladesh</cite>
+          <p class="disclaimer">Illustrative example story used to convey tone within this concept presentation — not a real, identifiable individual.</p>
+        </div>
+      </div>
+      <div class="ph" style="border-radius:var(--radius);height:340px;box-shadow:var(--shadow-lg);">
+        <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?auto=format&fit=crop&w=900&q=80" alt="Child studying in classroom" onerror="this.parentElement.classList.add('fallback')">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="final-cta">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1600&q=80" alt="Children with backpacks" onerror="this.parentElement.classList.add('fallback')"></div>
+  <div class="wrap final-cta-inner" style="padding:0;">
+    <h2>Become part of the change — one child, one future at a time.</h2>
+    <p>Download the app, choose a region, and directly fund the education of a child in Bangladesh.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="#" class="btn btn-light">Download the App</a>
+      <a href="#" class="btn btn-outline-light" style="border:2px solid rgba(255,255,255,.6);">Become a Corporate Partner</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="logomark" style="width:28px;height:28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg></span>
+          EducAIDed
+        </div>
+        <p>An education initiative by World Aid — founded in Hamburg, active in Bangladesh. World Aid is a non-profit foundation working to democratize the world and promote sustainable economic activity.</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>World Aid Foundation<br>Speicherstadt, 20457 Hamburg, Germany<br>hello@world-aid-demo.org</p>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <p>
+          <a href="#problem">The Problem</a><br>
+          <a href="#solution">Our Solution</a><br>
+          <a href="#packages">Sponsorship Packages</a><br>
+          <a href="#partners">Partners on the Ground</a>
+        </p>
+      </div>
+    </div>
+    <div class="legal">
+      This is a concept mockup created for the Study Project SS2026, Business &amp; Law School Campus Hamburg (Group B). All brand, partner and testimonial references are fictional or illustrative and serve solely to support the pitch presentation.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Donation calculator
+  const slider = document.getElementById('calcSlider');
+  const monthlyOut = document.getElementById('calcMonthly');
+  const yearlyOut = document.getElementById('calcYearly');
+  const resultOut = document.getElementById('calcResult');
+  const badges = [document.getElementById('badge1'), document.getElementById('badge2'), document.getElementById('badge3')];
+
+  function updateCalc(){
+    const monthly = parseInt(slider.value, 10);
+    const yearly = monthly * 12;
+    monthlyOut.textContent = monthly;
+    yearlyOut.textContent = yearly;
+
+    badges.forEach(b => b.classList.remove('active'));
+    let msg = "";
+    if(yearly >= 40){ badges[0].classList.add('active'); msg = "Covers Basic Support: school materials, books &amp; stationery."; }
+    if(yearly >= 70){ badges[1].classList.add('active'); msg = "Also covers Education Support: school fees, tutoring &amp; digital learning."; }
+    if(yearly >= 250){ badges[2].classList.add('active'); msg = "Also covers Family Support: food, income support &amp; healthcare — the most sustainable model."; }
+    if(yearly < 40){ msg = "From about €40 a year, Basic Support for one child already begins."; }
+    resultOut.innerHTML = msg;
+  }
+  slider.addEventListener('input', updateCalc);
+  updateCalc();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.stat-card, .pkg-card, .usp-card, .trust-card, .partner-item, .network-card').forEach(el=>{
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
